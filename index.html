@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta de Gustavo Zaramella à Senhorita Barbara Cruz</title>
+  <!-- Fonte caligráfica via Google Fonts (se preferir, substitua por arquivo local) -->
+  <!--link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"-->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- TELA DE ENTRADA -->
+  <main id="entrada" class="entrada">
+    <h1>📜 Carta Mágica</h1>
+    <p>Digite seu nome para abrir a carta:</p> 
+    <input id="nomeInput" type="text" placeholder="Alohomora se ativa para a pessoa certa!" aria-label="Nome">
+    <button id="abrirBtn">Abrir</button>
+    <p id="erroMsg" class="erro" aria-live="polite"></p>
+  </main>
+
+  <!-- CARTA (inicialmente escondida) -->
+  <section id="cartaContainer" class="carta-container hidden" aria-hidden="true">
+    
+
+    <article class="scroll">
+      <h2>Carta de Gustavo Zaramella à Senhorita Barbara Cruz</h2>
+
+      <p><strong>Sala Comunal da Lufa-Lufa, Hogwarts, Castelo da Escócia</strong></p>
+
+      <p>Querida Barbara Cruz,</p>
+
+      <p>Escrevo-te envolto pelo calor dourado das tochas que dançam nas paredes da nossa sala comunal. O aroma de pão de mel da cozinha ainda invade o ar, e eu mal consigo me concentrar — talvez por causa do barulho dos duendes de Hogsmeade jogando snap explosivo lá fora, ou talvez por estar pensando demais em ti.</p>
+
+      <p>Preciso confessar: esta carta nasceu de uma pequena aventura. Tentei arrancar um pedaço de pergaminho do Livro Monstruoso dos Monstros — e, antes que eu conseguisse formular o feitiço de contenção, o maldito livro me mordeu o braço e rasgou metade da minha manga. Os arranhões já estão cicatrizando (usei pomada de pele de dragão, funciona de verdade), mas achei que valeria a pena... afinal, algumas mordidas valem o recado certo.</p>
+
+      <img src="exemplo1.gif" class="emb left" alt="" style="opacity: 0.5;">
+      <p>Enviei esta carta por meio de uma coruja-das-neves — a mais teimosa e corajosa de todas. Ela alçou voo atravessando a Floresta Proibida, onde os galhos parecem sussurrar nomes antigos. Depois sobrevoou os campos de Quadribol, onde os aros brilhavam sob o luar. Passou então por Hogsmeade, onde alguns bruxos duelavam sobre uma colina — fagulhas verdes e vermelhas iluminando o céu como fogos de artifício.</p>
+
+      <img src="exemplo2.gif" class="emb right" alt="" style="opacity: 0.5;">
+      <p>Mais adiante, ela cruzou os ventos gelados próximos à prisão de Azkaban. Lá, dementadores faziam cerco ao topo, e um bruxo fugitivo os mantinha afastados com um Patrono em forma de pavão — majestoso e luminoso. Dizem que a beleza também pode ser um escudo.</p>
+
+      <img src="exemplo3.gif" class="emb left" alt="" style="opacity: 0.5;">
+      <p>Entre as nuvens, minha mensageira voou ao lado de um hipogrifo que fugia de um dragão vermelho cuspindo labaredas tão quentes quanto o coração de um apaixonado (acredite, não é força de expressão). E, ao descer rumo ao mar, passou pelas encostas de pedras onde sereianos e sereias repousavam, moldando suas canções nas ondas.</p>
+
+      <img src="exemplo4.gif" class="emb right" alt="" style="opacity: 0.5;">
+      <p>Por fim, sobrevoou o penhasco prateado, onde quatro centauros tratavam um unicórnio ferido por uma flecha — visão de pura nobreza. E, após tudo isso, a coruja seguiu firme, atravessando a Plataforma 9¾, desviando de trens e das buzinas dos trouxas, até entrar pela tua janela, levando em suas penas esta mensagem.</p>
+
+      <img src="exemplo5.gif" class="emb left" alt="" style="opacity: 0.5;">
+      <p>Tudo isso para te dizer, Barbie, que a jornada pode ser longa, repleta de perigos e maravilhas, mas nenhum desafio seria grande o bastante para impedir que eu te encontre.</p>
+
+      <img src="exemplo6.gif" class="emb right" alt="" style="opacity: 0.5;">
+      <p>Portanto, considera-te convidada — ou melhor, convocada — para uma noite divertida, de aventuras e, principalmente, de magia (porque estarei contigo).</p>
+
+      <p>Nos vemos neste sábado, 08 de novembro de 2025, no NEXT Burger.</p>
+
+      <p>Prometo que nenhuma criatura mágica vai tentar morder o cardápio.</p>
+
+      <p>Com encanto, mordidas e saudade,<br>
+      Gustavo Zaramella<br>
+      — da Lufa-Lufa, guardião de cartas e caçador de sorrisos da Corvinal.</p>
+
+      <!-- assinatura dinâmica -->
+      <div class="assinatura-area">
+        <p id="assinaturaTexto" class="assinatura-text"></p>
+      </div>
+
+      <div class="seal">
+        <img src="lufalufa_selo.png" alt="Selo Lufa-Lufa">
+      </div>
+    </article>
+  </section>
+
+ <!-- Música de fundo -->
+<audio id="bgMusic" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+  Seu navegador não suporta áudio.
+</audio>
+
+
+<script>
+  /*const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('audioControl');
+  let playing = false;
+
+  // Quando a carta é aberta (ou quando o botão confirmar for clicado)
+  function iniciarMusica() {
+    audio.play().then(() => {
+      playing = true;
+      btn.textContent = '⏸️';
+    }).catch(() => {
+      console.log('Autoplay bloqueado, use o botão para iniciar a música.');
+    });
+  }
+
+  // Controle manual da música
+  btn.addEventListener('click', () => {
+    if (playing) {
+      audio.pause();
+      btn.textContent = '▶️';
+    } else {
+      audio.play();
+      btn.textContent = '⏸️';
+    }
+    playing = !playing;
+  });
+
+  
+
+  // Posicionar o botão dentro da carta (topo direito)
+  const scroll = document.querySelector('.scroll');
+  if (scroll) {
+    scroll.prepend(btn);
+  }*/
+ //const audio = document.getElementById('bgMusic');
+//  const btn = document.getElementById('audioControl');
+  let playing = false;
+
+  // Chame esta função quando a carta for revelada
+  function iniciarMusica() {
+    audio.play().then(() => {
+      playing = true;
+      btn.textContent = '⏸';
+    }).catch(() => {
+      console.log('Autoplay bloqueado, aguarde o clique manual.');
+    });
+  }
+
+  // Controle manual do botão
+ /* btn.addEventListener('click', () => {
+    if (playing) {
+      audio.pause();
+      btn.textContent = '♫';
+    } else {
+      audio.play();
+      btn.textContent = '⏸';
+    }
+    playing = !playing;
+  });*/
+
+  // Quando a carta abrir (coloque essa função onde a carta é exibida)
+  // iniciarMusica();
+  
+</script>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
